@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Sinalizações</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">PROFISSIONAL DE SAÚDE</span>
+
+        <nav>
+            <a href="{{ url_for('painel_profissional') }}">🏠 Início</a>
+            <a href="{{ url_for('cadastrar_trabalhador') }}">👤 Cadastrar trabalhador</a>
+            <a href="{{ url_for('gerenciar_trabalhadores') }}">👥 Gerenciar trabalhadores</a>
+            <a href="{{ url_for('sinalizacoes') }}" class="ativo">⚠️ Sinalizações</a>
+            <a href="{{ url_for('indicadores') }}">📊 Indicadores</a>
+            <a href="{{ url_for('relatorios') }}">📄 Relatórios</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Sinalizações</h1>
+                <p>Acompanhe os registros encaminhados para avaliação profissional.</p>
+            </div>
+        </header>
+
+        <p>Dados fictícios para demonstração do protótipo.</p>
+
+        <section class="grade-indicadores">
+
+                        <div class="cartao">
+                <h3>Total de sinalizações</h3>
+                <strong class="numero-indicador">{{ contagens.total }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Pendentes</h3>
+                <strong class="numero-alerta">{{ contagens.pendentes }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Em avaliação</h3>
+                <strong class="numero-indicador">{{ contagens.em_avaliacao }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Avaliadas</h3>
+                <strong class="numero-indicador">{{ contagens.avaliadas }}</strong>
+            </div>
+        </section>
+
+        <section class="tabela-painel">
+            <h2>Registros sinalizados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Trabalhador</th>
+                        <th>Data</th>
+                        <th>Motivo</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% set classes_status = {
+                        'Pendente': 'status-exposicao',
+                        'Em avaliação': 'status-sintoma',
+                        'Avaliada': 'status-avaliado'
+                    } %}
+
+                    {% for registro in registros %}
+                        <tr>
+                            <td>
+                                {{ registro.trabalhador.nome if registro.trabalhador else 'Cadastro não localizado' }}
+                            </td>
+                            <td>{{ registro.data_sinalizacao }}</td>
+                            <td>{{ registro.motivo }}</td>
+                            <td>
+                                <span class="{{ classes_status.get(registro.status, '') }}">
+                                    {{ registro.status }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if registro.trabalhador %}
+                                    <a class="botao-acao"
+                                       href="{{ url_for('consultar_trabalhador', id=registro.trabalhador._id) }}">
+                                        Consultar
+                                    </a>
+                                {% else %}
+                                    —
+                                {% endif %}
+                                                                {% if registro.status in ['Pendente', 'Em avaliação'] %}
+                                    <form method="POST"
+                                          action="{{ url_for('avancar_sinalizacao', id=registro._id) }}"
+                                          style="display: inline-block;">
+                                        <input type="hidden" name="status_atual"
+                                               value="{{ registro.status }}">
+                                        <button type="submit" class="botao-acao">
+                                            {{ 'Iniciar avaliação' if registro.status == 'Pendente' else 'Marcar como avaliada' }}
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5">Nenhuma sinalização registrada.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="aviso-informativo">
+                As sinalizações auxiliam na organização do acompanhamento
+                ocupacional e não representam diagnósticos médicos.
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

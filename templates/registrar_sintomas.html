@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Registrar sintomas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">TRABALHADOR RURAL</span>
+
+        <nav>
+            <a href="{{ url_for('painel_trabalhador') }}">🏠 Início</a>
+            <a href="{{ url_for('registrar_exposicao') }}">📋 Registrar exposição</a>
+            <a href="{{ url_for('registrar_sintomas') }}" class="ativo">🩺 Registrar sintomas</a>
+            <a href="{{ url_for('historico') }}">📅 Meu histórico</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Registrar sintomas</h1>
+                <p>Informe os sintomas que você está sentindo.</p>
+            </div>
+        </header>
+
+        <section class="formulario-painel">
+            <h2>Informações sobre os sintomas</h2>
+
+{% if erro %}
+    <div class="mensagem-erro">{{ erro }}</div>
+{% endif %}
+
+{% if sucesso %}
+    <div class="aviso-informativo">{{ sucesso }}</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('registrar_sintomas') }}">
+                <label for="data">Data de ocorrência</label>
+                <input type="date" id="data" name="data" required>
+
+                <label for="sintomas">Sintomas relatados</label>
+                <textarea id="sintomas" name="sintomas" rows="4"
+    placeholder="Descreva os sintomas que você está sentindo."
+    required></textarea>
+
+                <label for="observacoes">Observações adicionais</label>
+                <textarea id="observacoes" name="observacoes" rows="4"
+    placeholder="Adicione outras informações, se necessário."></textarea>
+
+                <div class="aviso-informativo">
+                    Este registro não realiza diagnósticos médicos.
+                    Em caso de suspeita de intoxicação, procure atendimento de saúde.
+                </div>
+
+                <button type="submit" class="botao-entrar">
+    Salvar registro
+</button>
+
+                <p class="cadastro">
+                    <a href="{{ url_for('painel_trabalhador') }}">
+                        Voltar ao painel
+                    </a>
+                </p>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Gerenciar trabalhadores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">PROFISSIONAL DE SAÚDE</span>
+
+        <nav>
+            <a href="{{ url_for('painel_profissional') }}">🏠 Início</a>
+            <a href="{{ url_for('cadastrar_trabalhador') }}">👤 Cadastrar trabalhador</a>
+            <a href="{{ url_for('gerenciar_trabalhadores') }}" class="ativo">👥 Gerenciar trabalhadores</a>
+            <a href="{{ url_for('sinalizacoes') }}">⚠️ Sinalizações</a>
+            <a href="{{ url_for('indicadores') }}">📊 Indicadores</a>
+            <a href="{{ url_for('relatorios') }}">📄 Relatórios</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Gerenciar trabalhadores</h1>
+                <p>Consulte e acompanhe os trabalhadores cadastrados.</p>
+            </div>
+
+            <a href="{{ url_for('cadastrar_trabalhador') }}" class="botao-novo">
+                + Cadastrar trabalhador
+            </a>
+        </header>
+
+        <section class="tabela-painel">
+
+            <h2>Trabalhadores cadastrados</h2>
+            <p>Consulte os trabalhadores cadastrados no sistema.</p>
+
+            <input type="search" id="pesquisa"
+                placeholder="Pesquisar trabalhador..."
+                oninput="pesquisarTrabalhador()">
+
+            <table id="tabelaTrabalhadores">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Comunidade</th>
+                        <th>Município</th>
+                        <th>Atividade ocupacional</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+    {% for trabalhador in trabalhadores %}
+        <tr>
+            <td>{{ trabalhador.nome }}</td>
+            <td>{{ trabalhador.comunidade or "Não informado" }}</td>
+            <td>{{ trabalhador.municipio }}</td>
+            <td>{{ trabalhador.atividade_ocupacional }}</td>
+            <td>
+                <a href="{{ url_for('consultar_trabalhador', id=trabalhador._id) }}"
+   class="botao-acao">Consultar</a>
+                <a href="{{ url_for('editar_trabalhador', id=trabalhador._id) }}"
+   class="botao-editar">Editar</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="5">Nenhum trabalhador cadastrado.</td>
+        </tr>
+    {% endfor %}
+</tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <script>
+        function pesquisarTrabalhador() {
+            const pesquisa = document.getElementById("pesquisa").value.toLowerCase();
+            const linhas = document.querySelectorAll("#tabelaTrabalhadores tbody tr");
+
+            linhas.forEach(linha => {
+                const texto = linha.textContent.toLowerCase();
+                linha.style.display = texto.includes(pesquisa) ? "" : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>

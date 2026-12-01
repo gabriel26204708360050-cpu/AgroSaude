@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Cadastrar trabalhador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">PROFISSIONAL DE SAÚDE</span>
+
+        <nav>
+            <a href="{{ url_for('painel_profissional') }}">🏠 Início</a>
+            <a href="{{ url_for('cadastrar_trabalhador') }}" class="ativo">👤 Cadastrar trabalhador</a>
+            <a href="{{ url_for('gerenciar_trabalhadores') }}">👥 Gerenciar trabalhadores</a>
+            <a href="{{ url_for('sinalizacoes') }}">⚠️ Sinalizações</a>
+            <a href="{{ url_for('indicadores') }}">📊 Indicadores</a>
+            <a href="{{ url_for('relatorios') }}">📄 Relatórios</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Editar trabalhador</h1>
+                <p>Registre as informações do trabalhador rural.</p>
+            </div>
+        </header>
+
+        <section class="formulario-painel">
+
+    <h2>Editar informações do trabalhador</h2>
+
+    {% if erro %}
+        <div class="mensagem-erro">{{ erro }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('editar_trabalhador', id=trabalhador._id) }}">
+
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome"
+            value="{{ trabalhador.nome }}" required>
+
+        <label for="comunidade">Comunidade tradicional</label>
+        <input type="text" id="comunidade" name="comunidade"
+            value="{{ trabalhador.comunidade }}">
+
+        <label for="municipio">Município</label>
+        <input type="text" id="municipio" name="municipio"
+            value="{{ trabalhador.municipio }}" required>
+
+        <label for="atividade">Atividade ocupacional</label>
+        <input type="text" id="atividade" name="atividade"
+            value="{{ trabalhador.atividade_ocupacional }}" required>
+
+        <button type="submit" class="botao-entrar">
+            Salvar alterações
+        </button>
+
+        <p class="cadastro">
+            <a href="{{ url_for('gerenciar_trabalhadores') }}">
+                Cancelar
+            </a>
+        </p>
+
+    </form>
+
+</section>
+
+    </main>
+
+</body>
+</html>

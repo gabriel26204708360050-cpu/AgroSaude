@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <main class="login-page">
+        <section class="painel-lateral">
+            <h2 class="marca">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+    AgroSaúde
+</h2>
+
+            <div class="apresentacao">
+                <h1>Cuidar de quem cultiva.</h1>
+                <p>Prevenção, acompanhamento e proteção da saúde do trabalhador rural.</p>
+            </div>
+
+            <footer>Tecnologia a serviço da saúde ocupacional.</footer>
+        </section>
+
+        <section class="area-login">
+            <div class="login-container">
+
+                <span class="etiqueta">PORTAL AGROSAÚDE</span>
+                <h1>Bem-vindo!</h1>
+                <p>Acesse sua conta para continuar.</p>
+
+                {% if erro %}
+    <div class="mensagem-erro" role="alert">{{ erro }}</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('login') }}">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+
+                    <label for="senha">Senha</label>
+
+                    <div class="campo-senha">
+                        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+
+                        <button type="button" class="mostrar-senha" onclick="alternarSenha()" id="botaoSenha">
+                            Mostrar
+                        </button>
+                    </div>
+
+                    <button type="submit" class="botao-entrar">Entrar</button>
+                </form>
+
+                <p class="cadastro">
+                    Não possui uma conta? <a href="{{ url_for('cadastro') }}">Cadastre-se</a>
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function alternarSenha() {
+            const senha = document.getElementById("senha");
+            const botao = document.getElementById("botaoSenha");
+
+            if (senha.type === "password") {
+                senha.type = "text";
+                botao.textContent = "Ocultar";
+            } else {
+                senha.type = "password";
+                botao.textContent = "Mostrar";
+            }
+        }
+    </script>
+
+</body>
+</html>

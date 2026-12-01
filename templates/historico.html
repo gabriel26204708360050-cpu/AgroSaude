@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Meu histórico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">TRABALHADOR RURAL</span>
+
+        <nav>
+            <a href="{{ url_for('painel_trabalhador') }}">🏠 Início</a>
+            <a href="{{ url_for('registrar_exposicao') }}">📋 Registrar exposição</a>
+            <a href="{{ url_for('registrar_sintomas') }}">🩺 Registrar sintomas</a>
+            <a href="{{ url_for('historico') }}" class="ativo">📅 Meu histórico</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Meu histórico</h1>
+                <p>Acompanhe suas exposições e sintomas registrados.</p>
+            </div>
+        </header>
+
+        <section class="grade-cartoes">
+            <div class="cartao">
+                <h3>Exposições registradas</h3>
+                <strong class="numero-indicador">{{ total_exposicoes }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Registros de sintomas</h3>
+                <strong class="numero-indicador">{{ total_sintomas }}</strong>
+            </div>
+        </section>
+
+        <section class="tabela-painel">
+            <h2>Histórico de registros</h2>
+            <p>Consulte seus registros de exposições e sintomas.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Tipo de registro</th>
+                        <th>Descrição</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+    {% for registro in registros %}
+        <tr>
+            <td>{{ registro.data.split('-') | reverse | join('/') }}</td>
+
+            <td>
+                {% if registro.tipo == "Exposição" %}
+                    <span class="status-exposicao">Exposição</span>
+                {% else %}
+                    <span class="status-sintoma">Sintomas</span>
+                {% endif %}
+            </td>
+
+            <td>{{ registro.descricao }}</td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="3">Nenhum registro encontrado.</td>
+        </tr>
+    {% endfor %}
+</tbody>
+            </table>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Cadastro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <main class="login-page">
+        <section class="painel-lateral">
+
+            <h2 class="marca">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+                AgroSaúde
+            </h2>
+
+            <div class="apresentacao">
+                <h1>Comece a cuidar da sua saúde.</h1>
+                <p>Faça parte de uma comunidade voltada à prevenção e à saúde do trabalhador rural.</p>
+            </div>
+
+            <footer>Tecnologia a serviço da saúde ocupacional.</footer>
+        </section>
+
+        <section class="area-login">
+            <div class="login-container">
+
+                <span class="etiqueta">PORTAL AGROSAÚDE</span>
+                <h1>Crie sua conta</h1>
+                <p>Preencha seus dados para realizar o cadastro.</p>
+
+                {% if erro %}
+    <div class="mensagem-erro" role="alert">{{ erro }}</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('cadastro') }}">
+
+    <label for="nome">Nome completo</label>
+    <input type="text" id="nome" name="nome"
+        placeholder="Digite seu nome" required>
+
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email"
+        placeholder="Digite seu e-mail" required>
+
+    <label for="senha">Senha</label>
+    <input type="password" id="senha" name="senha"
+        placeholder="Crie sua senha" required minlength="8">
+
+    <label for="confirmar">Confirmar senha</label>
+    <input type="password" id="confirmar" name="confirmar"
+        placeholder="Confirme sua senha" required>
+
+    <button type="submit" class="botao-entrar">
+    Criar conta
+</button>
+
+</form>
+
+                <p class="cadastro">
+                    Já possui uma conta?
+                    <a href="{{ url_for('login') }}">Entrar</a>
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

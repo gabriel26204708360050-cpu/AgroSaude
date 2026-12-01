@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Indicadores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">PROFISSIONAL DE SAÚDE</span>
+
+        <nav>
+            <a href="{{ url_for('painel_profissional') }}">🏠 Início</a>
+            <a href="{{ url_for('cadastrar_trabalhador') }}">👤 Cadastrar trabalhador</a>
+            <a href="{{ url_for('gerenciar_trabalhadores') }}">👥 Gerenciar trabalhadores</a>
+            <a href="{{ url_for('sinalizacoes') }}">⚠️ Sinalizações</a>
+            <a href="{{ url_for('indicadores') }}" class="ativo">📊 Indicadores</a>
+            <a href="{{ url_for('relatorios') }}">📄 Relatórios</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Painel de indicadores</h1>
+                <p>Acompanhe os dados consolidados de saúde ocupacional.</p>
+            </div>
+        </header>
+
+        <p>Dados fictícios para demonstração do protótipo.</p>
+
+        <section class="grade-indicadores">
+            <div class="cartao">
+                <h3>Trabalhadores cadastrados</h3>
+                <strong class="numero-indicador">{{ totais.trabalhadores }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Exposições registradas</h3>
+                <strong class="numero-indicador">{{ totais.exposicoes }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Registros de sintomas</h3>
+                <strong class="numero-indicador">{{ totais.sintomas }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Sinalizações pendentes</h3>
+                <strong class="numero-alerta">{{ totais.pendentes }}</strong>
+            </div>
+        </section>
+
+        <section class="grade-cartoes">
+
+            <div class="cartao">
+                <h3>Exposições por mês</h3>
+                <div class="grafico">
+                    <canvas id="graficoExposicoes"></canvas>
+                </div>
+            </div>
+
+            <div class="cartao">
+                <h3>Uso de EPI relatado</h3>
+                <div class="grafico">
+                    <canvas id="graficoEpi"></canvas>
+                </div>
+            </div>
+
+            <div class="cartao">
+                <h3>Registros por tipo</h3>
+                <div class="grafico">
+                    <canvas id="graficoRegistros"></canvas>
+                </div>
+            </div>
+
+            <div class="cartao">
+                <h3>Situação das sinalizações</h3>
+                <div class="grafico">
+                    <canvas id="graficoSinalizacoes"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+        <script id="dados-indicadores" type="application/json">
+        {{ {"meses": meses, "quantidades": quantidades, "totais": totais} | tojson }}
+    </script>
+
+    <script>
+        const dados = JSON.parse(document.getElementById("dados-indicadores").textContent);
+
+        const opcoes = {
+            responsive: true,
+            maintainAspectRatio: false
+        };
+
+        new Chart(document.getElementById("graficoExposicoes"), {
+            type: "bar",
+            data: {
+                labels: dados.meses,
+                datasets: [{
+                    label: "Exposições",
+                    data: dados.quantidades,
+                    backgroundColor: "#32805A",
+                    borderRadius: 6
+                }]
+            },
+            options: opcoes
+        });
+
+        new Chart(document.getElementById("graficoEpi"), {
+            type: "doughnut",
+            data: {
+                                labels: ["Sim", "Não", "Parcialmente", "Não sei informar"],
+                datasets: [{
+                    data: dados.totais.uso_epi,
+                    backgroundColor: ["#32805A", "#E6AE53", "#729ABF", "#8A8499"]
+                }]
+            },
+            options: opcoes
+        });
+
+        new Chart(document.getElementById("graficoRegistros"), {
+            type: "bar",
+            data: {
+                labels: ["Exposições", "Sintomas"],
+                datasets: [{
+                    label: "Registros",
+                    data: [dados.totais.exposicoes, dados.totais.sintomas],
+                    backgroundColor: ["#32805A", "#729ABF"],
+                    borderRadius: 6
+                }]
+            },
+            options: opcoes
+        });
+
+        new Chart(document.getElementById("graficoSinalizacoes"), {
+            type: "doughnut",
+            data: {
+                labels: ["Pendentes", "Em avaliação", "Avaliadas"],
+                datasets: [{
+                                        data: [dados.totais.pendentes, dados.totais.em_avaliacao, dados.totais.avaliadas],
+                    backgroundColor: ["#E6AE53", "#729ABF", "#32805A"]
+                }]
+            },
+            options: opcoes
+        });
+    </script>
+
+</body>
+</html>

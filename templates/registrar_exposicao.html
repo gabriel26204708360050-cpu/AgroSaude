@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Registrar exposição</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">TRABALHADOR RURAL</span>
+
+        <nav>
+            <a href="{{ url_for('painel_trabalhador') }}">🏠 Início</a>
+            <a href="{{ url_for('registrar_exposicao') }}" class="ativo">📋 Registrar exposição</a>
+            <a href="{{ url_for('registrar_sintomas') }}">🩺 Registrar sintomas</a>
+            <a href="{{ url_for('historico') }}">📅 Meu histórico</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+</nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Registrar exposição</h1>
+                <p>Informe as condições em que ocorreu a possível exposição.</p>
+            </div>
+        </header>
+
+        <section class="formulario-painel">
+            <h2>Informações da exposição</h2>
+
+{% if erro %}
+    <div class="mensagem-erro">{{ erro }}</div>
+{% endif %}
+
+{% if sucesso %}
+    <div class="aviso-informativo">{{ sucesso }}</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('registrar_exposicao') }}">
+                <label for="data">Data da exposição</label>
+                <input type="date" id="data" name="data" required>
+
+                <label for="atividade">Atividade realizada</label>
+                <input type="text" id="atividade" name="atividade" placeholder="Descreva a atividade realizada" required>
+
+                <label for="epi">Utilizou equipamento de proteção individual (EPI)?</label>
+                <select id="epi" name="epi" required>
+                    <option value="">Selecione uma opção</option>
+                    <option>Sim</option>
+                    <option>Não</option>
+                    <option>Parcialmente</option>
+                    <option>Não sei informar</option>
+                </select>
+
+                <label for="relato">Relato da exposição</label>
+                <textarea id="relato" name="relato" rows="5" placeholder="Descreva o que aconteceu durante a atividade."></textarea>
+
+                <div class="aviso-informativo">
+                    Este registro auxilia no acompanhamento da saúde ocupacional e não substitui a avaliação de um profissional de saúde.
+                </div>
+
+                <button type="submit" class="botao-entrar">
+    Salvar registro
+</button>
+
+                <p class="cadastro">
+                    <a href="{{ url_for('painel_trabalhador') }}">Voltar ao painel</a>
+                </p>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

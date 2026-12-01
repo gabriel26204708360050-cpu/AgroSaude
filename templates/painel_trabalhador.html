@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Meu painel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">TRABALHADOR RURAL</span>
+
+        <nav>
+            <a href="#" class="ativo">🏠 Início</a>
+            <a href="{{ url_for('registrar_exposicao') }}">📋 Registrar exposição</a>
+            <a href="{{ url_for('registrar_sintomas') }}">🩺 Registrar sintomas</a>
+            <a href="{{ url_for('historico') }}">📅 Meu histórico</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Meu painel</h1>
+                <p>Acompanhe sua saúde ocupacional.</p>
+            </div>
+            <span>👤 Trabalhador rural</span>
+        </header>
+
+        <section class="banner-painel">
+            <h2>Bem-vindo ao AgroSaúde!</h2>
+            <p>Registre suas exposições e acompanhe sua saúde no trabalho rural.</p>
+        </section>
+
+        <h2>Acesso rápido</h2>
+
+        <section class="grade-cartoes">
+
+            <a href="{{ url_for('registrar_exposicao') }}" class="cartao">
+                <span class="icone-cartao">📋</span>
+                <h3>Registrar exposição</h3>
+                <p>Registre situações de possível contato com agrotóxicos.</p>
+            </a>
+
+            <a href="{{ url_for('registrar_sintomas') }}" class="cartao">
+                <span class="icone-cartao">🩺</span>
+                <h3>Registrar sintomas</h3>
+                <p>Informe os sintomas que você está sentindo.</p>
+            </a>
+
+            <a href="{{ url_for('historico') }}" class="cartao">
+                <span class="icone-cartao">📅</span>
+                <h3>Meu histórico</h3>
+                <p>Consulte seus registros anteriores.</p>
+            </a>
+
+            <a href="{{ url_for('orientacoes') }}" class="cartao">
+                <span class="icone-cartao">📖</span>
+                <h3>Orientações preventivas</h3>
+                <p>Acesse informações sobre saúde e prevenção.</p>
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

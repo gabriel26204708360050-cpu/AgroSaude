@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Orientações</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+                {% set profissional = session.get('perfil') == 'profissional' %}
+
+        <span class="perfil">
+            {{ 'PROFISSIONAL DE SAÚDE' if profissional else 'TRABALHADOR RURAL' }}
+        </span>
+
+        <nav>
+            {% if profissional %}
+                <a href="{{ url_for('painel_profissional') }}">🏠 Início</a>
+                <a href="{{ url_for('cadastrar_trabalhador') }}">👤 Cadastrar trabalhador</a>
+                <a href="{{ url_for('gerenciar_trabalhadores') }}">👥 Gerenciar trabalhadores</a>
+                <a href="{{ url_for('sinalizacoes') }}">⚠️ Sinalizações</a>
+                <a href="{{ url_for('indicadores') }}">📊 Indicadores</a>
+                <a href="{{ url_for('relatorios') }}">📄 Relatórios</a>
+            {% else %}
+                <a href="{{ url_for('painel_trabalhador') }}">🏠 Início</a>
+                <a href="{{ url_for('registrar_exposicao') }}">📋 Registrar exposição</a>
+                <a href="{{ url_for('registrar_sintomas') }}">🩺 Registrar sintomas</a>
+                <a href="{{ url_for('historico') }}">📅 Meu histórico</a>
+            {% endif %}
+
+            <a href="{{ url_for('orientacoes') }}" class="ativo" aria-current="page">
+                📖 Orientações
+            </a>
+
+            <form method="POST" action="{{ url_for('sair') }}">
+                <button type="submit" class="botao-sair">Sair</button>
+            </form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Orientações preventivas</h1>
+                <p>Informações para proteger sua saúde no trabalho rural.</p>
+            </div>
+        </header>
+
+        <section class="banner-painel">
+            <h2>Prevenir é cuidar da vida</h2>
+            <p>Conheça medidas de proteção à saúde ocupacional.</p>
+        </section>
+
+        <section class="grade-cartoes">
+
+            <article class="cartao">
+                <span class="icone-cartao">🛡️</span>
+                <h3>Proteção no trabalho</h3>
+                <p>Utilize equipamentos de proteção adequados e siga as orientações de segurança. O EPI não substitui as medidas de proteção coletiva.</p>
+            </article>
+
+            <article class="cartao">
+                <span class="icone-cartao">🧼</span>
+                <h3>Higiene pessoal</h3>
+                <p>Mantenha hábitos de higiene adequados no ambiente de trabalho e evite levar roupas contaminadas para casa.</p>
+            </article>
+
+            <article class="cartao">
+                <span class="icone-cartao">🌱</span>
+                <h3>Prevenção de exposições</h3>
+                <p>Participe de capacitações sobre segurança ocupacional e conheça os riscos presentes nas atividades agrícolas.</p>
+            </article>
+
+            <article class="cartao">
+                <span class="icone-cartao">🏥</span>
+                <h3>Acompanhamento da saúde</h3>
+                <p>Em caso de suspeita de intoxicação, procure atendimento de saúde sem aguardar o registro no aplicativo.</p>
+            </article>
+
+        </section>
+
+        <section class="tabela-painel">
+            <h2>Fontes oficiais</h2>
+            <p>Consulte informações complementares do Ministério da Saúde.</p>
+
+            <a href="https://www.gov.br/saude/pt-br/composicao/svsa/saude-ambiental/vigipeq/vspea"
+                target="_blank" rel="noopener noreferrer">
+                Vigilância em Saúde das Populações Expostas a Agrotóxicos ↗
+            </a>
+        </section>
+
+    </main>
+
+</body>
+</html>

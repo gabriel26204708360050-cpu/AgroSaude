@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Relatórios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">PROFISSIONAL DE SAÚDE</span>
+
+        <nav>
+            <a href="{{ url_for('painel_profissional') }}">🏠 Início</a>
+            <a href="{{ url_for('cadastrar_trabalhador') }}">👤 Cadastrar trabalhador</a>
+            <a href="{{ url_for('gerenciar_trabalhadores') }}">👥 Gerenciar trabalhadores</a>
+            <a href="{{ url_for('sinalizacoes') }}">⚠️ Sinalizações</a>
+            <a href="{{ url_for('indicadores') }}">📊 Indicadores</a>
+            <a href="{{ url_for('relatorios') }}" class="ativo">📄 Relatórios</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Relatórios</h1>
+                <p>Consulte informações consolidadas de saúde ocupacional.</p>
+            </div>
+        </header>
+
+        <section class="formulario-painel">
+
+            <h2>Configurar relatório</h2>
+
+            <form method="GET" action="{{ url_for('relatorios') }}">
+    <label for="tipo">Tipo de relatório</label>
+    <select id="tipo" name="tipo">
+        {% for valor, nome in tipos.items() %}
+            <option value="{{ valor }}" {% if tipo == valor %}selected{% endif %}>
+                {{ nome }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <div class="filtros-relatorio">
+        <div>
+            <label for="inicio">Data inicial</label>
+            <input type="date" id="inicio" name="inicio" value="{{ inicio }}">
+        </div>
+
+        <div>
+            <label for="fim">Data final</label>
+            <input type="date" id="fim" name="fim" value="{{ fim }}">
+        </div>
+    </div>
+
+    {% if erro %}
+        <p class="mensagem-erro" role="alert">{{ erro }}</p>
+    {% endif %}
+
+    <div class="aviso-informativo">
+        Deixe as datas em branco para consultar todo o período.
+    </div>
+
+    <button type="submit" class="botao-entrar">Gerar relatório</button>
+</form>
+
+        </section>
+
+        <section class="tabela-painel">
+
+            <h2>{{ tipos[tipo] }}</h2>
+            <p>
+    <strong>Período:</strong>
+    {% if inicio and fim %}
+        {{ inicio.split('-') | reverse | join('/') }} a {{ fim.split('-') | reverse | join('/') }}
+    {% elif inicio %}
+        A partir de {{ inicio.split('-') | reverse | join('/') }}
+    {% elif fim %}
+        Até {{ fim.split('-') | reverse | join('/') }}
+    {% else %}
+        Todo o período
+    {% endif %}
+</p>
+            <p>Dados fictícios para demonstração do protótipo.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+    {% for nome, quantidade in linhas %}
+        <tr>
+            <td>{{ nome }}</td>
+            <td>{{ quantidade }}</td>
+        </tr>
+    {% endfor %}
+</tbody>
+            </table>
+
+            <button type="button" class="botao-novo" onclick="window.print()">
+                Imprimir / Salvar em PDF
+            </button>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

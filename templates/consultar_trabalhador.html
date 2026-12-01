@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Consultar trabalhador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">PROFISSIONAL DE SAÚDE</span>
+
+        <nav>
+            <a href="{{ url_for('painel_profissional') }}">🏠 Início</a>
+            <a href="{{ url_for('cadastrar_trabalhador') }}">👤 Cadastrar trabalhador</a>
+            <a href="{{ url_for('gerenciar_trabalhadores') }}" class="ativo">👥 Gerenciar trabalhadores</a>
+            <a href="{{ url_for('sinalizacoes') }}">⚠️ Sinalizações</a>
+            <a href="{{ url_for('indicadores') }}">📊 Indicadores</a>
+            <a href="{{ url_for('relatorios') }}">📄 Relatórios</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+
+            <form method="POST" action="{{ url_for('sair') }}">
+                <button type="submit" class="botao-sair">Sair</button>
+            </form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>{{ trabalhador.nome }}</h1>
+                <p>Informações e histórico ocupacional.</p>
+            </div>
+
+            <a href="{{ url_for('gerenciar_trabalhadores') }}" class="botao-novo">
+                Voltar
+            </a>
+        </header>
+
+        <section class="tabela-painel">
+            <h2>Dados cadastrais</h2>
+
+            <p><strong>Nome:</strong> {{ trabalhador.nome }}</p>
+            <p><strong>Comunidade:</strong> {{ trabalhador.comunidade or "Não informado" }}</p>
+            <p><strong>Município:</strong> {{ trabalhador.municipio }}</p>
+            <p><strong>Atividade:</strong> {{ trabalhador.atividade_ocupacional }}</p>
+        </section>
+        <section class="formulario-painel">
+
+    <h2>Vinculação de conta</h2>
+
+    {% if trabalhador.id_usuario %}
+
+        <div class="aviso-informativo">
+            Este trabalhador já possui uma conta vinculada.
+        </div>
+
+    {% else %}
+
+        <form method="POST" action="{{ url_for('vincular_trabalhador', id=trabalhador._id) }}">
+
+            <label for="email">E-mail da conta do trabalhador</label>
+
+            <input type="email" id="email" name="email"
+                placeholder="Informe o e-mail cadastrado" required>
+
+            <button type="submit" class="botao-entrar">
+                Vincular conta
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</section>
+        <section class="tabela-painel">
+            <h2>Histórico de exposições</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Atividade</th>
+                        <th>Uso de EPI</th>
+                        <th>Relato</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in exposicoes %}
+                    <tr>
+                        <td>{{ item.data_exposicao }}</td>
+                        <td>{{ item.atividade_realizada }}</td>
+                        <td>{{ item.uso_de_EPI }}</td>
+                        <td>{{ item.relato_da_exposicao }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">Nenhuma exposição registrada.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="tabela-painel">
+            <h2>Histórico de sintomas</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Sintomas</th>
+                        <th>Observações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in sintomas %}
+                    <tr>
+                        <td>{{ item.data_ocorrencia }}</td>
+                        <td>{{ item.sintomas_relatados }}</td>
+                        <td>{{ item.observacoes }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">Nenhum sintoma registrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</body>
+</html>

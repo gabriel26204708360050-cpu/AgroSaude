@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Administração</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">ADMINISTRADOR</span>
+
+        <nav>
+            <a href="{{ url_for('painel_administrador') }}" class="ativo">🏠 Início</a>
+            <a href="{{ url_for('gerenciar_usuarios') }}">👥 Gerenciar usuários</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Painel administrativo</h1>
+                <p>Gerencie os usuários e as permissões do AgroSaúde.</p>
+            </div>
+
+            <span>👤 Administrador</span>
+        </header>
+
+        <section class="banner-painel">
+            <h2>Bem-vindo à administração!</h2>
+            <p>Gerencie as contas e o controle de acesso ao sistema.</p>
+        </section>
+
+        <p>Dados fictícios para demonstração do protótipo.</p>
+
+        <section class="grade-indicadores">
+
+            <div class="cartao">
+                <h3>Total de usuários</h3>
+                <strong class="numero-indicador">{{ totais.usuarios }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Trabalhadores rurais</h3>
+                <strong class="numero-indicador">{{ totais.trabalhadores }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Profissionais de saúde</h3>
+                <strong class="numero-indicador">{{ totais.profissionais }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Administradores</h3>
+                <strong class="numero-indicador">{{ totais.administradores }}</strong>
+            </div>
+
+        </section>
+
+        <h2>Acesso rápido</h2>
+
+        <section class="grade-cartoes">
+
+            <a href="{{ url_for('gerenciar_usuarios') }}" class="cartao">
+                <span class="icone-cartao">👥</span>
+                <h3>Gerenciar usuários</h3>
+                <p>Consulte contas, perfis e permissões de acesso.</p>
+            </a>
+
+            <a href="{{ url_for('cadastrar_usuario') }}">
+                <span class="icone-cartao">🔐</span>
+                <h3>Cadastrar usuário</h3>
+                <p>Adicione novas contas ao sistema.</p>
+            </a>
+
+        </section>
+
+        <div class="aviso-informativo">
+            O perfil administrativo não concede acesso automático
+            às informações de saúde dos trabalhadores.
+        </div>
+
+    </main>
+
+</body>
+</html>

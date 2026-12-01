@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Gerenciar usuários</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">ADMINISTRADOR</span>
+
+        <nav>
+            <a href="{{ url_for('painel_administrador') }}">🏠 Início</a>
+            <a href="{{ url_for('gerenciar_usuarios') }}" class="ativo">👥 Gerenciar usuários</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Gerenciar usuários</h1>
+                <p>Administre contas e permissões de acesso.</p>
+            </div>
+
+            <a href="{{ url_for('cadastrar_usuario') }}" class="botao-novo">
+                + Cadastrar usuário
+            </a>
+        </header>
+
+        <section class="tabela-painel">
+
+            <h2>Usuários cadastrados</h2>
+            <p>Dados fictícios para demonstração do protótipo.</p>
+
+            <input type="search" id="pesquisa"
+                placeholder="Pesquisar usuário..."
+                oninput="pesquisarUsuario()">
+
+            <table id="tabelaUsuarios">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Perfil</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+    {% set nomes_perfis = {
+        "trabalhador": "Trabalhador rural",
+        "profissional": "Profissional de saúde",
+        "administrador": "Administrador"
+    } %}
+
+    {% for conta in contas %}
+        <tr>
+            <td>{{ conta.nome }}</td>
+            <td>{{ conta.email }}</td>
+            <td>{{ nomes_perfis.get(conta.perfil, conta.perfil) }}</td>
+            <td>
+                {% if conta.ativo %}
+                    <span class="status-avaliado">Ativo</span>
+                {% else %}
+                    <span class="status-inativo">Inativo</span>
+                {% endif %}
+            </td>
+            <td>
+                <a class="botao-editar" href="{{ url_for('editar_usuario', id=conta._id) }}">Editar</a>
+
+                {% if conta.perfil in ["trabalhador", "profissional"] %}
+    <form method="POST"
+          action="{{ url_for('alterar_situacao_usuario', id=conta._id) }}"
+          style="display: inline-block;">
+        {% if conta.ativo %}
+            <button type="submit" name="acao" value="desativar"
+                    class="botao-desativar">Desativar</button>
+        {% else %}
+            <button type="submit" name="acao" value="ativar"
+                    class="botao-acao">Ativar</button>
+        {% endif %}
+    </form>
+{% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="5">Nenhuma conta cadastrada.</td>
+        </tr>
+    {% endfor %}
+</tbody>
+            </table>
+
+            <div class="aviso-informativo">
+                As permissões deverão ser atribuídas de acordo com
+                as responsabilidades de cada usuário.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function pesquisarUsuario() {
+            const pesquisa = document.getElementById("pesquisa").value.toLowerCase();
+            const linhas = document.querySelectorAll("#tabelaUsuarios tbody tr");
+
+            linhas.forEach(linha => {
+                const texto = linha.textContent.toLowerCase();
+                linha.style.display = texto.includes(pesquisa) ? "" : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>

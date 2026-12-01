@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSaúde | Painel profissional</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-painel">
+
+    <aside class="menu-lateral">
+        <h2 class="marca">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+            AgroSaúde
+        </h2>
+
+        <span class="perfil">PROFISSIONAL DE SAÚDE</span>
+
+        <nav>
+            <a href="{{ url_for('painel_profissional') }}" class="ativo">🏠 Início</a>
+            <a href="{{ url_for('cadastrar_trabalhador') }}">👤 Cadastrar trabalhador</a>
+            <a href="{{ url_for('gerenciar_trabalhadores') }}">👥 Gerenciar trabalhadores</a>
+            <a href="{{ url_for('sinalizacoes') }}">⚠️ Sinalizações</a>
+            <a href="{{ url_for('indicadores') }}">📊 Indicadores</a>
+            <a href="{{ url_for('relatorios') }}">📄 Relatórios</a>
+            <a href="{{ url_for('orientacoes') }}">📖 Orientações</a>
+            <form method="POST" action="{{ url_for('sair') }}">
+    <button type="submit" class="botao-sair">Sair</button>
+</form>
+        </nav>
+    </aside>
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <h1>Painel profissional</h1>
+                <p>Acompanhamento da saúde dos trabalhadores rurais.</p>
+            </div>
+            <span>👤 Profissional de saúde</span>
+        </header>
+
+        <section class="banner-painel">
+            <h2>Bem-vindo ao AgroSaúde!</h2>
+            <p>Acompanhe registros ocupacionais e organize ações preventivas.</p>
+        </section>
+
+        <p>Indicadores fictícios para demonstração do protótipo.</p>
+
+        <section class="grade-indicadores">
+
+            <div class="cartao">
+                <h3>Trabalhadores cadastrados</h3>
+                <strong class="numero-indicador">{{ totais.trabalhadores }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Exposições registradas</h3>
+                <strong class="numero-indicador">{{ totais.exposicoes }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Registros de sintomas</h3>
+                <strong class="numero-indicador">{{ totais.sintomas }}</strong>
+            </div>
+
+            <div class="cartao">
+                <h3>Sinalizações pendentes</h3>
+                <strong class="numero-alerta">{{ totais.pendentes }}</strong>
+            </div>
+
+        </section>
+
+        <h2>Acesso rápido</h2>
+
+        <section class="grade-cartoes">
+
+            <a href="{{ url_for('cadastrar_trabalhador') }}" class="cartao">
+                <span class="icone-cartao">👤</span>
+                <h3>Cadastrar trabalhador</h3>
+                <p>Adicione um novo trabalhador rural ao sistema.</p>
+            </a>
+
+            <a href="{{ url_for('gerenciar_trabalhadores') }}" class="cartao">
+                <span class="icone-cartao">👥</span>
+                <h3>Gerenciar trabalhadores</h3>
+                <p>Consulte cadastros e acompanhe os históricos.</p>
+            </a>
+
+            <a href="{{ url_for('sinalizacoes') }}" class="cartao">
+                <span class="icone-cartao">⚠️</span>
+                <h3>Visualizar sinalizações</h3>
+                <p>Consulte registros encaminhados para avaliação.</p>
+            </a>
+
+            <a href="{{ url_for('indicadores') }}" class="cartao">
+                <span class="icone-cartao">📊</span>
+                <h3>Indicadores e relatórios</h3>
+                <p>Acompanhe informações consolidadas do sistema.</p>
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
